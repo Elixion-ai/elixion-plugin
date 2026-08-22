@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "elixion": {
+      "type": "http",
+      "url": "https://api.elixion.ai/mcp"
+    }
+  }
+}

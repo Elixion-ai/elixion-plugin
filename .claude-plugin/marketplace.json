@@ -1,0 +1,19 @@
+{
+  "name": "elixion-plugins",
+  "owner": {
+    "name": "Elixion",
+    "email": "team@elixion.ai"
+  },
+  "description": "Official Elixion plugins for Claude \u2014 connect Claude to your Elixion workspace so the work it does gets recorded rather than lost.",
+  "plugins": [
+    {
+      "name": "elixion",
+      "source": "./plugins/elixion",
+      "description": "Give Claude a project tracker it can actually operate. Files, updates and closes issues on your Elixion board as the work happens.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Elixion"
+      }
+    }
+  ]
+}
