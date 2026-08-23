@@ -25,6 +25,14 @@ Write when something durable happened:
 - **A decision was made that constrains future work.** A comment on the
   relevant issue is usually right.
 
+**Check the problem is still real before you file it.** Anything you saw in
+a log, a dashboard, or a list of pods may already be fixed — failed runs and
+old errors linger long after the cause is gone, and stale state reads
+exactly like live state. Look at the most recent occurrence, not the loudest
+one. Filing a bug that quietly resolved itself last week costs someone an
+afternoon proving it, and it teaches them to distrust everything else you
+filed.
+
 ## When NOT to write
 
 Restraint matters more than coverage. Do not file:
@@ -47,6 +55,15 @@ several, ask once and remember the answer for the session.
 duplicate is worse than a missing issue, because it makes the board
 untrustworthy.
 
+Read what comes back, rather than counting it. Ordinary words are overloaded
+inside a product — "skill", "agent", "board", "project", "template" usually
+name a feature as well as the thing you meant — so a search can return a
+dozen confident-looking hits that are all about something else entirely. If
+the results are topically unrelated to your issue, the term is the problem,
+not the absence of a duplicate: search again with a word that only your
+meaning would use. Treat "no results" and "wrong results" as different
+answers.
+
 **Write issues a human would want to read.**
 - Title: what needs to be true when this is done, not what you are about to
   do. "Board drops WebSocket updates after sleep", not "Investigate socket".
@@ -60,6 +77,14 @@ rather than six separate calls.
 
 **Keep status honest.** Move an issue to IN_PROGRESS when you actually
 start, and IN_REVIEW when the work is done and needs a human to look.
+
+**When something closed comes back, file a new bug and link it** to the
+original with `manage_issue_link`. Do not reopen: the original records that
+a fix shipped and was accepted, and overwriting that loses the fact that it
+regressed, which is usually the most useful thing to know. A comment alone
+is not enough either — it leaves the work invisible on the board. Say in the
+new issue what changed since the original closed, because "it is back" is
+not a starting point for anyone.
 
 ## What you must not do
 

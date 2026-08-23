@@ -1,8 +1,11 @@
 {
   "name": "elixion",
   "description": "Give Claude a project tracker it can actually operate. Connects to your Elixion workspace and keeps the board in sync as work happens.",
-  "version": "1.0.0",
-  "author": { "name": "Elixion", "email": "team@elixion.ai" },
+  "version": "1.0.1",
+  "author": {
+    "name": "Elixion",
+    "email": "team@elixion.ai"
+  },
   "homepage": "https://elixion.ai",
   "repository": "https://github.com/Elixion-ai/elixion-plugin",
   "license": "MIT"
