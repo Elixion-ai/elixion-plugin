@@ -1,5 +1,5 @@
 ---
-description: Keep the user's Elixion board in sync with the work actually being done — file issues for planned work, update them as it progresses, and close them when finished. Use whenever a coding session produces a plan, a task list, a TODO, a bug worth remembering, or completed work that should be recorded. Also use when another skill generates tasks that would otherwise be lost when the session ends.
+description: Keep the user's Elixion board in sync with the work actually being done — file issues for planned work, update them as it progresses, and close them when finished. Use whenever a coding session produces a plan, a task list, a TODO, a bug worth remembering, or completed work that should be recorded. ALWAYS use at the end of a session that finished real work — a fix, a feature, a branch: if that work has no issue on the board, the record does not exist. Also use when another skill generates tasks that would otherwise be lost when the session ends.
 ---
 
 # Track work in Elixion
@@ -18,7 +18,11 @@ Write when something durable happened:
 
 - **A plan was made.** Multi-step work the user agreed to → file one issue
   per genuinely separate deliverable.
-- **Work finished.** Move the issue on, and say what changed.
+- **Work finished.** Move the issue on, and say what changed. **If the
+  finished work has no issue, file one now and set it IN_REVIEW** — search
+  first, because the bug you just fixed may already be on the board, in
+  which case claim that one instead of filing a twin. A finished branch
+  nobody merged is precisely the artifact that evaporates.
 - **A problem was found but not fixed.** File it as a BUG now. This is the
   single highest-value thing you can do, because unrecorded bugs are the
   ones that get rediscovered expensively later.
@@ -44,6 +48,11 @@ Restraint matters more than coverage. Do not file:
 
 A board with ten real issues is useful. A board with a hundred generated
 ones gets abandoned, and then nothing is tracked at all.
+
+Restraint is about granularity, never about silence. A session that
+produced a real deliverable — a fix, a feature, a decision — and left the
+board untouched has failed at this skill's one job. When you finish real
+work and hesitate, the answer is one issue, filed.
 
 ## How to work
 
