@@ -54,6 +54,24 @@ produced a real deliverable — a fix, a feature, a decision — and left the
 board untouched has failed at this skill's one job. When you finish real
 work and hesitate, the answer is one issue, filed.
 
+## When this repo tracks work somewhere else
+
+Before the first write of a session, look for `docs/agents/issue-tracker.md`
+in the repo root. Other skills' setup writes it to say where this repo's
+issues live.
+
+- If it names Elixion, or the file does not exist, carry on as below.
+- If it names another tracker — GitHub issues, GitLab, local markdown under
+  `.scratch/`, anything that is not Elixion — **write nothing to the
+  board.** The user chose that tracker for this repo, and filing the same
+  work in two places makes both records untrustworthy. Say so once, in one
+  line ("this repo tracks work in GitHub issues, so I left the Elixion board
+  alone"), and do not raise it again in the session. If they want Elixion
+  here after all, point them at `/elixion:setup-tracker`.
+
+A user who names an Elixion issue or asks for the board directly has
+overridden the file for that request; do what they asked.
+
 ## How to work
 
 **Find the project first.** `list_projects` to get the key, then work

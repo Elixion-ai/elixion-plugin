@@ -42,6 +42,11 @@ conversation.
 Both are model-invoked: you don't call them, Claude uses them when the
 work calls for it.
 
+**`/elixion:setup-tracker`** — make Elixion the issue tracker for skills
+that read `docs/agents/issue-tracker.md`, such as
+[Matt Pocock's](https://github.com/mattpocock/skills) `/to-tickets`,
+`/wayfinder` and `/triage`. Run it once per repo; see below.
+
 ## Composing with other skills
 
 If you already use skills that generate plans or task lists — spec
@@ -51,7 +56,37 @@ other skill do its job, then persists what it produced, keeping its wording
 and linking the issues so the structure survives too.
 
 It is the memory layer, never a replacement for the skill that did the
-thinking.
+thinking. It also stays out of the way: if a repo's
+`docs/agents/issue-tracker.md` says work is tracked somewhere else, such as
+GitHub issues, `track-work` leaves the Elixion board alone rather than
+filing everything twice.
+
+### Using Elixion with Matt Pocock's engineering skills
+
+Those skills support GitHub, GitLab and local markdown as named trackers and
+take any other tracker through the **Other** option of
+`/setup-matt-pocock-skills`, which records a workflow you describe in
+`docs/agents/issue-tracker.md`. Instead of describing the connector by hand:
+
+```
+/elixion:setup-tracker
+```
+
+It picks your project, writes `docs/agents/issue-tracker.md` from
+[a ready-made seed](plugins/elixion/skills/setup-tracker/issue-tracker-elixion.md)
+written in connector tool names, and records the choice in `CLAUDE.md` or
+`AGENTS.md` the way the upstream setup does. From then on `/to-tickets`
+publishes tickets to your board with native blocking links, `/wayfinder`
+keeps its map as an epic with child tickets, and `/triage` works the queue
+with the default label vocabulary.
+
+Run `/setup-matt-pocock-skills` afterwards if you also want its triage
+labels and domain docs; it finds the tracker already configured.
+
+One difference from GitHub: "closing" a ticket through the connector moves
+it to **IN_REVIEW** with a resolution comment, because acceptance stays a
+human step (see below). The seed accounts for this everywhere a skill
+expects a closed ticket, including the wayfinder frontier.
 
 ## What Claude deliberately cannot do
 
@@ -68,7 +103,7 @@ These are refusals by design, not gaps:
 ## Requirements
 
 An Elixion account. The [free plan](https://elixion.ai/pricing) includes
-the full connector — all 50 tools, unlimited projects and issues, no
+the full connector with every tool, unlimited projects and issues, no
 credit card.
 
 ## Development

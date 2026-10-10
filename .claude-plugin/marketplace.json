@@ -10,7 +10,7 @@
       "name": "elixion",
       "source": "./plugins/elixion",
       "description": "Give Claude a project tracker it can actually operate. Files, updates and closes issues on your Elixion board as the work happens.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": {
         "name": "Elixion"
       }
